@@ -396,7 +396,7 @@
   }
 
   function drawFog() {
-    ctx.fillStyle = 'rgba(150,158,170,0.93)';
+    ctx.fillStyle = 'rgba(150,158,170,0.97)';
     ctx.beginPath();
     ctx.rect(0, 0, 720, 720);
     ctx.rect(222, 222, 276, 276); // clear window around the crossing
