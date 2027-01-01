@@ -22,16 +22,16 @@
     ],
   };
   const KINDS = {
-    car: { len: 22, vmax: 120, patience: 30, points: 10 },
-    truck: { len: 38, vmax: 85, patience: 30, points: 15 },
-    tram: { len: 84, vmax: 70, patience: 16, points: 40 },
+    car: { len: 22, vmax: 120, patience: 20, points: 10 },
+    truck: { len: 38, vmax: 85, patience: 20, points: 15 },
+    tram: { len: 84, vmax: 70, patience: 12, points: 40 },
   };
   const ACC = 150;
   const GAP = 6;
   const AMBER = 2;
   const ALL_RED = 1;
   const AMBER_COMMIT = 14; // on amber, a car this close to the stop line keeps going
-  const PED = { patience: 26, speed: 34, path: 120, points: 10 };
+  const PED = { patience: 24, speed: 34, path: 120, points: 10 };
   const HONK_AT = 0.4; // fraction of patience left when horns start
   const WIN_BONUS = 100;
 
@@ -54,28 +54,28 @@
     {
       id: 'quiet', name: 'Quiet Corner', duration: 75, growth: 0.6,
       rule: 'Two roads meet. Give each side its turn.',
-      groups: ['NS', 'EW'], rates: { N: 0.1, S: 0.1, E: 0.14, W: 0.14 },
+      groups: ['NS', 'EW'], rates: { N: 0.25, S: 0.25, E: 0.35, W: 0.35 },
     },
     {
       id: 'school', name: 'School Lane', duration: 80, growth: 0.5,
       rule: 'Walkers wait at the corners. WALK holds every car.',
-      groups: ['NS', 'EW', 'WALK'], rates: { N: 0.1, S: 0.1, E: 0.12, W: 0.12 }, pedRate: 0.12,
+      groups: ['NS', 'EW', 'WALK'], rates: { N: 0.25, S: 0.25, E: 0.3, W: 0.3 }, pedRate: 0.3,
     },
     {
       id: 'tram', name: 'Tram Line', duration: 85, growth: 0.5,
       rule: 'A tram runs east on its own track. It can share green with East-West, never with North-South. Trams are impatient.',
-      groups: ['NS', 'EW', 'TRAM'], rates: { N: 0.12, S: 0.12, E: 0.12, W: 0.12 }, tramEvery: 18,
+      groups: ['NS', 'EW', 'TRAM'], rates: { N: 0.3, S: 0.3, E: 0.3, W: 0.3 }, tramEvery: 18,
     },
     {
       id: 'fog', name: 'Fog Bank', duration: 85, growth: 0.5,
       rule: 'Fog hides the far road. Read the sensor loops: the further back a loop lights up, the longer the queue.',
-      groups: ['NS', 'EW', 'WALK'], rates: { N: 0.11, S: 0.11, E: 0.13, W: 0.13 }, pedRate: 0.1, fog: true,
+      groups: ['NS', 'EW', 'WALK'], rates: { N: 0.275, S: 0.275, E: 0.325, W: 0.325 }, pedRate: 0.25, fog: true,
     },
     {
       id: 'rush', name: 'Rush Hour', duration: 90, growth: 1.0,
       rule: 'Everything at once. Trucks are long and slow, and traffic keeps growing.',
-      groups: ['NS', 'EW', 'TRAM', 'WALK'], rates: { N: 0.13, S: 0.13, E: 0.14, W: 0.14 },
-      pedRate: 0.12, tramEvery: 20, truckShare: 0.25,
+      groups: ['NS', 'EW', 'TRAM', 'WALK'], rates: { N: 0.325, S: 0.325, E: 0.35, W: 0.35 },
+      pedRate: 0.3, tramEvery: 20, truckShare: 0.25,
     },
   ];
 
@@ -105,10 +105,10 @@
       id: 'daily-' + dateStr, name: 'Daily crossing ' + dateStr, duration: 90,
       growth: 0.4 + 0.4 * rand(st), groups, rates: {},
     };
-    for (const l of ['N', 'S', 'E', 'W']) cfg.rates[l] = +(0.08 + 0.06 * rand(st)).toFixed(3);
+    for (const l of ['N', 'S', 'E', 'W']) cfg.rates[l] = +(0.2 + 0.15 * rand(st)).toFixed(3);
     const notes = [];
     if (rand(st) < 0.5) { groups.push('TRAM'); cfg.tramEvery = 18 + Math.floor(rand(st) * 8); notes.push('a tram'); }
-    if (rand(st) < 0.5) { groups.push('WALK'); cfg.pedRate = 0.1; notes.push('walkers'); }
+    if (rand(st) < 0.5) { groups.push('WALK'); cfg.pedRate = 0.25; notes.push('walkers'); }
     if (rand(st) < 0.3) { cfg.fog = true; notes.push('fog'); }
     if (rand(st) < 0.4) { cfg.truckShare = 0.2; notes.push('trucks'); }
     cfg.rule = 'Today: ' + (notes.length ? notes.join(', ') : 'just cars') + '. Same crossing for everyone today.';

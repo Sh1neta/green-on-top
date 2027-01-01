@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Green on Top</title>
+  <meta name="description" content="Run a busy street crossing: switch the lights, clear the box, keep everyone patient.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hud">
+    <h1>Green on Top</h1>
+    <div class="stats" aria-live="polite">
+      <span id="hud-level">-</span>
+      <span>Score <b id="hud-score">0</b></span>
+      <span>Time <b id="hud-time">0</b></span>
+      <span class="meter" title="Patience of the most impatient person waiting">Patience
+        <span class="bar"><span id="hud-patience"></span></span></span>
+    </div>
+  </header>
+
+  <main>
+    <div class="stage">
+      <canvas id="view" width="720" height="720" aria-label="Street crossing seen from above"></canvas>
+      <section id="overlay" class="overlay"></section>
+    </div>
+    <nav id="signals" class="signals" aria-label="Signal groups"></nav>
+    <div class="tools">
+      <button id="btn-pause" type="button">Pause <kbd>P</kbd></button>
+      <button id="btn-mute" type="button">Sound on <kbd>M</kbd></button>
+      <button id="btn-menu" type="button">Crossings</button>
+    </div>
+  </main>
+
+  <script src="src/sim.js"></script>
+  <script src="src/game.js"></script>
+</body>
+</html>

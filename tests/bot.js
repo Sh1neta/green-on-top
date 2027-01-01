@@ -14,7 +14,7 @@ function bot(st) {
     if (urg > bestUrg) { bestUrg = urg; best = g; }
   }
   const green = st.groups.find((g) => g.state === 'green');
-  if (best.state === 'red' && !best.called && (!green || green.timer > 4)) S.request(st, best.id);
+  if (best.state === 'red' && !best.called && (!green || green.timer > 2)) S.request(st, best.id);
   // the tram never conflicts with East-West, so call it whenever it is waiting and allowed
   const tram = st.groups.find((g) => g.id === 'TRAM');
   if (tram && tram.state === 'red' && !tram.called && st.lanes.T.length && S.conflicts(best.id, 'TRAM') === false) S.request(st, 'TRAM');

@@ -106,7 +106,7 @@ test('daily crossing is stable per date and differs between dates', () => {
 
 test('sensor loops report the queue length', () => {
   const st = S.createRound({ ...S.LEVELS[0], rates: { N: 0, S: 0, E: 0, W: 0 } }, 3);
-  for (let i = 0; i < 6; i++) st.lanes.W.push({ id: 100 + i, kind: 'car', s: -30 * i, v: 0, patience: 30, honk: false });
+  for (let i = 0; i < 6; i++) st.lanes.W.push({ id: 100 + i, kind: 'car', s: -30 * i, v: 0, patience: 20, honk: false });
   for (let i = 0; i < 150; i++) S.step(st);
   assert.deepEqual(S.loopState(st, 'W'), [true, true, false], 'six waiting cars cover the stop and queue loops');
   assert.deepEqual(S.loopState(st, 'E'), [false, false, false]);
