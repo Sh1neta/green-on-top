@@ -180,7 +180,8 @@
     if (state === 'called') return `<svg class="lamp" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="10" fill="none" stroke="${c}" stroke-width="3" stroke-dasharray="4 3"/></svg>`;
     return `<svg class="lamp" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="2" width="22" height="22" fill="${c}"/></svg>`;
   }
-  const STATE_TEXT = { red: 'stop', amber: 'changing', green: 'go', called: 'called - clearing' };
+  const STATE_TEXT = { red: 'stop', amber: 'changing', green: 'go', called: 'called' };
+  const STATE_SPOKEN = { ...STATE_TEXT, called: 'called, waiting for the crossing to clear' };
 
   function buildSignalButtons() {
     signalsNav.innerHTML = '';
@@ -193,7 +194,24 @@
       return { b, g: g.id, key: i + 1, shown: '' };
     });
     updateButtons();
+    fitStage();
   }
+
+  // The stage is square, so cap its width by the height left once the HUD and (in portrait) the buttons are placed.
+  const stage = canvas.parentElement;
+  const main = stage.parentElement;
+  function fitStage() {
+    stage.style.width = '';
+    const r = stage.getBoundingClientRect();
+    const beside = getComputedStyle(main).display === 'grid'; // short landscape: buttons sit to the right
+    const below = beside ? 0 : main.getBoundingClientRect().bottom - r.bottom;
+    const room = innerHeight - (r.top + scrollY) - below - 8; // 8 = body padding
+    stage.style.width = Math.floor(Math.max(200, Math.min(r.width, room))) + 'px';
+  }
+  addEventListener('resize', fitStage);
+  const refit = new ResizeObserver(fitStage); // level name, score or a button label can change their height
+  refit.observe(document.querySelector('.hud'));
+  refit.observe(signalsNav);
 
   function groupLook(g) {
     return g.state === 'red' && g.called ? 'called' : g.state;
@@ -207,7 +225,7 @@
       btn.shown = look;
       btn.b.className = look;
       btn.b.innerHTML = lampSvg(look) + `<span class="txt"><span>${S.GROUP_DEFS[g.id].label} <kbd>${btn.key}</kbd></span><span class="state">${STATE_TEXT[look]}</span></span>`;
-      btn.b.setAttribute('aria-label', `${S.GROUP_DEFS[g.id].label}, key ${btn.key}, ${STATE_TEXT[look]}`);
+      btn.b.setAttribute('aria-label', `${S.GROUP_DEFS[g.id].label}, key ${btn.key}, ${STATE_SPOKEN[look]}`);
     }
   }
 

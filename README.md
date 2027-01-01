@@ -73,9 +73,27 @@ Real output:
 ✔ tram and East-West can be green together, tram and North-South cannot
 ✔ daily crossing is stable per date and differs between dates
 ✔ sensor loops report the queue length
-ℹ tests 8
-ℹ pass 8
+✔ a double press does not cancel your own green
+ℹ tests 9
+ℹ pass 9
 ℹ fail 0
+```
+
+A browser check makes sure the crossing and every signal button fit on the
+screen at once on a small phone, a phone in landscape, a large phone and a
+laptop. It needs Playwright, which this project does not install:
+
+```
+PLAYWRIGHT=<path to the playwright module> node tests/layout-check.js
+```
+
+Real output:
+
+```
+ok   iPhone SE: {"vw":320,"vh":568,"docH":568,"docW":320,"canvas":{"top":103,"bottom":385,"size":282},"lowestButton":508}
+ok   Pixel 7: {"vw":412,"vh":839,"docH":839,"docW":412,"canvas":{"top":67,"bottom":467,"size":400},"lowestButton":589}
+ok   Pixel 7 landscape: {"vw":863,"vh":360,"docH":360,"docW":863,"canvas":{"top":41,"bottom":341,"size":300},"lowestButton":177}
+ok   desktop 1280x800: {"vw":1280,"vh":800,"docH":800,"docW":1280,"canvas":{"top":41,"bottom":643,"size":602},"lowestButton":737}
 ```
 
 ## How it works inside
@@ -85,7 +103,7 @@ index.html      page, HUD, buttons
 style.css       layout and colours
 src/sim.js      the whole simulation: pure, deterministic, no DOM
 src/game.js     canvas drawing, input, sound, menus, saved scores
-tests/          node --test suite and a small greedy bot used by it
+tests/          node --test suite, a small greedy bot used by it, the layout check
 docs/TECH.md    technical notes and the performance budget
 ```
 
