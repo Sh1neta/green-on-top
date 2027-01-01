@@ -18,6 +18,9 @@ with a car on them.*
 
 - Press a signal button, or its number key `1`-`4`, to **call green** for
   that group. Any group that crosses its path turns amber, then red.
+  Pressing a called group again does nothing, so a double tap is safe.
+- Press a green group again to turn it amber, then red. For its first second
+  of green a press is ignored, so you cannot cancel a green by accident.
 - Green only comes once the crossing is empty of anyone it could hit, plus one
   second of all-red. That gap is the price of switching too often.
 - Everyone who is standing still loses patience. The bar on each car roof (and

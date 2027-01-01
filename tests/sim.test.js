@@ -111,3 +111,17 @@ test('sensor loops report the queue length', () => {
   assert.deepEqual(S.loopState(st, 'W'), [true, true, false], 'six waiting cars cover the stop and queue loops');
   assert.deepEqual(S.loopState(st, 'E'), [false, false, false]);
 });
+
+test('a double press does not cancel your own green', () => {
+  const st = S.createRound(S.LEVELS[0], 1);
+  S.request(st, 'NS');
+  S.request(st, 'NS'); // same tick: must stay called
+  S.step(st);
+  assert.equal(st.groups[0].state, 'green');
+  for (let i = 0; i < 3; i++) S.step(st); // 0.1 s later: second tap of a double tap
+  S.request(st, 'NS');
+  assert.equal(st.groups[0].state, 'green', 'a fresh green ignores a quick second press');
+  for (let i = 0; i < 60; i++) S.step(st);
+  S.request(st, 'NS'); // a deliberate later press still turns it off
+  assert.equal(st.groups[0].state, 'amber');
+});
