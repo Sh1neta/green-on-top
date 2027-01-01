@@ -20,6 +20,15 @@ from `file://`, so scripts are classic scripts, not ES modules.
   `1`-`9`, `P`/`Space`/`Esc`, `R`, `M`.
 - **Rendering**: one 720x720 world canvas, scaled by CSS and drawn at up to
   2x device pixels.
+- **Layout**: the square stage is sized by `fitStage()` in `game.js` to the
+  height left after the HUD and the buttons, refit on resize and whenever the
+  HUD or the button area changes size. Phones up to 420 px wide get two button
+  columns; landscape screens up to 560 px high put the buttons beside the
+  crossing. `tests/layout-check.js` (Playwright, not a dependency) checks that
+  nothing scrolls during play at 320x568, 412x839, 863x360 and 1280x800.
+- **Signal input**: a press on a red group calls it, a second press keeps the
+  call. A press on a green group turns it amber, except in its first
+  `GREEN_HOLD` (1 s) of green, so a double tap never cancels a green.
 - **Audio**: WebAudio oscillators only (horns, chimes). No audio files.
   Started on the first user action.
 - **Saving**: `localStorage` key `green-on-top.v1`: unlocked crossings, best

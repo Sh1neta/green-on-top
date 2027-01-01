@@ -20,9 +20,9 @@ h1 { font-size: 1.1rem; margin: 0; letter-spacing: 0.04em; text-transform: upper
 .bar span { display: block; height: 100%; width: 100%; background: var(--go); }
 .bar span.low { background: var(--stop); background-image: repeating-linear-gradient(45deg, transparent 0 4px, rgba(0,0,0,.35) 4px 8px); }
 main { width: min(720px, 100%); display: flex; flex-direction: column; gap: 8px; }
-.stage { position: relative; width: 100%; aspect-ratio: 1; }
+.stage { position: relative; width: 100%; aspect-ratio: 1; align-self: center; }
 canvas { width: 100%; height: 100%; display: block; border-radius: 8px; touch-action: manipulation; }
-.overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+.overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 10px;
   background: rgba(14, 16, 20, 0.86); border-radius: 8px; padding: 16px; text-align: center; overflow: auto; }
 .overlay[hidden] { display: none; }
 .overlay h2 { margin: 0; font-size: 1.6rem; }
@@ -39,9 +39,24 @@ kbd { font: 0.75em ui-monospace, monospace; border: 1px solid var(--muted); bord
 .signals button { display: flex; align-items: center; gap: 10px; text-align: left; min-height: 60px; }
 .signals button .lamp { width: 26px; height: 26px; flex: none; }
 .signals button .txt { display: flex; flex-direction: column; }
-.signals button .state { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.signals button .state { white-space: nowrap; font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
 .signals button.green { border-color: var(--go); }
 .signals button.amber { border-color: var(--wait); }
 .signals button.called { border-style: dashed; border-color: var(--called); }
 .tools { display: flex; gap: 8px; flex-wrap: wrap; }
 .help { font-size: 0.9rem; }
+/* Small phones: two signal columns so the buttons take two rows, not four. */
+@media (max-width: 420px) {
+  body { padding: 6px; gap: 6px; }
+  .signals { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .signals button { min-height: 48px; padding: 6px 8px; gap: 6px; font-size: 0.9rem; }
+  .signals button .lamp { width: 20px; height: 20px; }
+  .tools button { padding: 6px 10px; }
+}
+/* Short landscape screens: crossing on the left, buttons on the right. */
+@media (orientation: landscape) and (max-height: 560px) {
+  .hud, main { width: min(1000px, 100%); }
+  main { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto 1fr; align-items: start; }
+  .stage { width: calc(100vh - 60px); grid-row: 1 / 3; }
+  .signals { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+}
