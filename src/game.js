@@ -82,7 +82,7 @@
     screen = 'intro';
     overlay.hidden = false;
     overlay.innerHTML = '';
-    overlay.append(el('h2', cfg.name), el('p', cfg.rule), el('p', 'Press a signal button (or its number key) to call green. Cars already in the crossing must clear first.'));
+    overlay.append(el('h2', cfg.name), el('p', cfg.rule), el('p', 'Press a signal button (or its number key) to call green. Cars already in the crossing must clear first. Press a green group again to turn it red.'));
     const go = el('button', 'Start', 'primary');
     go.onclick = () => { screen = 'play'; overlay.hidden = true; };
     overlay.append(go);

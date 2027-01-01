@@ -30,6 +30,7 @@
   const GAP = 6;
   const AMBER = 2;
   const ALL_RED = 1;
+  const GREEN_HOLD = 1; // presses in the first second of green are ignored, so a double tap cannot cancel it
   const AMBER_COMMIT = 14; // on amber, a car this close to the stop line keeps going
   const PED = { patience: 24, speed: 34, path: 120, points: 10 };
   const HONK_AT = 0.4; // fraction of patience left when horns start
@@ -146,17 +147,18 @@
     return st.groups.every((o) => !conflicts(o.id, id) || (o.state === 'red' && o.redFor >= ALL_RED && zoneClear(st, o.id)));
   }
 
-  // Player input: toggle a signal group. Green goes to amber; red is called (or uncalled).
-  // A call turns conflicting greens to amber; the group goes green once the crossing is clear.
+  // Player input. Red: call green (pressing again keeps the call). Green held for GREEN_HOLD: turn it off.
+  // A call turns conflicting greens to amber and drops their calls; the group goes green once the crossing is clear.
   function request(st, id) {
     const g = group(st, id);
     if (!g || st.status !== 'running') return;
     if (g.state === 'green') {
+      if (g.timer < GREEN_HOLD) return;
       g.state = 'amber';
       g.timer = AMBER;
     } else if (g.state === 'red') {
-      g.called = !g.called;
-      if (!g.called) return;
+      if (g.called) return;
+      g.called = true;
       for (const o of st.groups) {
         if (!conflicts(o.id, id)) continue;
         o.called = false;
@@ -317,7 +319,7 @@
   }
 
   return {
-    DT, GEO, KINDS, PED, GROUP_DEFS, LEVELS, AMBER, ALL_RED, GAP,
+    DT, GEO, KINDS, PED, GROUP_DEFS, LEVELS, AMBER, ALL_RED, GAP, GREEN_HOLD,
     conflicts, createRound, step, request, loopState, worstPatience, dailyConfig, hashString, inZone,
   };
 });
