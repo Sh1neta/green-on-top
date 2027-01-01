@@ -59,7 +59,7 @@ Or serve the folder, for example `python -m http.server`, and open
 Run the tests (Node 18 or newer, nothing to install):
 
 ```
-node --test tests/
+node --test tests/sim.test.js
 ```
 
 Real output:
