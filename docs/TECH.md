@@ -36,9 +36,10 @@ from `file://`, so scripts are classic scripts, not ES modules.
 ## Performance budget
 
 - Target: 60 FPS on a mid-range laptop and phone; sim step well under 1 ms.
-- Measured: one full 90 s Rush Hour round (2700 steps) with the test bot
-  runs in a few milliseconds under Node (the whole suite of ~100 rounds takes
-  about 0.4 s). Browser frame time was not profiled; it is unverified.
+- Measured: one full 90 s Rush Hour round (2701 steps) with the test bot
+  took about 12 ms under Node 26 on the dev machine, so about 4 microseconds per
+  step. The whole test suite takes about 0.4 s. Browser frame time was not
+  profiled; 60 FPS in the browser is unverified.
 - Load: 4 small text files, no images except the README screenshot.
 
 ## Assets
